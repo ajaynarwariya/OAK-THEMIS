@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Law firm website reference analysis</title>
+<meta name="claude:search" content="A comparison of three Indian law firm websites, Khaitan & Co, Trilegal and Sim & San, covering how each one works and how it looks. Readers can compare colour palettes, typography, navigation, homepage sections, people and expertise pages, disclaimers and special tools, then read a feature checklist for a new firm website. It resembles a competitive UX audit or a design teardown, with small wireframe sketches of each homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1514);--ink:light-dark(#14201e,#e8eeec);--mute:light-dark(#55625f,#a3b0ad);
+--line:light-dark(#dde4e2,#26302e);--card:light-dark(#f5f8f7,#161e1d);
+--hero:#00463c;--lime:#e6f5c8;--coral:#ff6f59}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+header.hero{background:var(--hero);color:#fff;padding:48px 0 40px}
+.hero p.lead{max-width:68ch;font-size:17px;color:var(--lime);margin:0 0 28px}
+.wires{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.wire{background:#fff;border-radius:10px;overflow:hidden;color:#222}
+.wire .cap{padding:10px 14px;font-size:14px;background:#0b302a;color:#fff;display:flex;justify-content:space-between;gap:8px}
+.wire .cap b{font-weight:600}
+.frame{aspect-ratio:4/3;position:relative;font-size:10px}
+.navbar{height:9%;display:flex;align-items:center;justify-content:space-between;padding:0 8px}
+.blk{position:absolute;border-radius:2px}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:22px;white-space:nowrap;overflow-x:auto;padding-block:14px}
+nav.toc a{text-decoration:none;font-weight:500;font-size:15px;color:var(--mute)}
+nav.toc a:hover{color:var(--ink)}
+@media(max-width:900px){nav.toc{position:static}}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+.sub{color:var(--mute);max-width:70ch;margin:0 0 28px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{font-family:"Inter Tight",sans-serif;font-size:15px;background:var(--card)}
+td:first-child{font-weight:600;width:16%}
+.firms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.firm{background:var(--card);border-radius:12px;padding:22px}
+.firm h3{display:flex;align-items:center;gap:10px}
+.sw{display:flex;gap:6px;margin:6px 0 16px;flex-wrap:wrap}
+.sw span{width:42px;height:42px;border-radius:8px;border:1px solid var(--line);position:relative}
+.sw span i{position:absolute;bottom:-17px;left:0;font-size:10px;font-style:normal;color:var(--mute)}
+.firm dl{margin:26px 0 0}.firm dt{font-weight:600;margin-top:14px;font-size:15px}.firm dd{margin:2px 0 0;color:var(--mute);font-size:15px}
+.firm ol{margin:4px 0 0;padding-left:20px;color:var(--mute);font-size:15px}
+.must{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.must div{border-top:3px solid var(--hero);padding:14px 2px 0}
+:root[data-theme=dark] .must div{border-top-color:var(--lime)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .must div{border-top-color:var(--lime)}}
+.must p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--coral);color:#fff;margin-left:6px;vertical-align:middle;font-family:Inter,sans-serif;font-weight:600}
+.bars .row{display:grid;grid-template-columns:200px minmax(0,1fr) 40px;gap:12px;align-items:center;margin:10px 0;font-size:15px}
+.bars .bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.bars .bar i{display:block;height:100%;background:var(--hero)}
+:root[data-theme=dark] .bars .bar i{background:var(--lime)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bars .bar i{background:var(--lime)}}
+footer{padding:28px 0 48px;color:var(--mute);font-size:14px}
+@media(max-width:900px){.wires,.firms{grid-template-columns:minmax(0,1fr)}.bars .row{grid-template-columns:130px minmax(0,1fr) 34px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero">
+<div class="wrap">
+<h1>All three run on a navy palette and open behind a Bar Council disclaimer. Where they differ is how they handle people and expertise.</h1>
+<p class="lead">This is a teardown of khaitanco.com, trilegal.com and simandsan.com, looked at live on 22 Dec 2026: how each site works, how it looks, and which features a new firm site like Oak Themis should carry over.</p>
+<div class="wires" id="wires"></div>
+</div>
+</header>
+
+<nav class="toc"><div class="wrap">
+<a href="#compare">Side by side</a><a href="#firms">Each site in detail</a><a href="#features">Feature count</a><a href="#build">What to build</a>
+</div></nav>
+
+<main>
+<section id="compare"><div class="wrap">
+<h2>Side by side</h2>
+<p class="sub">Each row is one aspect of the site. Colour values are approximate, read from the rendered pages.</p>
+<div class="scroll"><table class="stack" id="cmp"></table></div>
+</div></section>
+
+<section id="firms"><div class="wrap">
+<h2>Each site in detail</h2>
+<p class="sub">Palette swatches, type, homepage running order and the main interactions for each site.</p>
+<div class="firms" id="firmcards"></div>
+</div></section>
+
+<section id="features"><div class="wrap">
+<h2>Which features turn up most</h2>
+<p class="sub">How many of the three sites have each feature. A feature on all three is effectively expected for a top Indian firm.</p>
+<div class="bars" id="bars"></div>
+</div></section>
+
+<section id="build"><div class="wrap">
+<h2>What to build for Oak Themis</h2>
+<p class="sub">Take Trilegal's functionality, Khaitan's restraint and Sim &amp; San's directness. These are the features worth carrying over, with where each one comes from.</p>
+<div class="must" id="must"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Sources: the live homepages and their People, Expertise, Practice and Contact pages, browsed on 22 Dec 2026 without submitting any forms. Hex values are estimates from the rendered pages, not from the sites' style sheets.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const wires=[
+ {n:'Khaitan & Co',t:'Split-screen, scroll-snap',bg:'#0A1F44',parts:[
+  ['#f2f2f2',0,9,45,91],['#c9b8a0',45,9,55,91],['#0A1F44',6,30,30,6],['#1AA5A5',6,24,12,3],['#9aa3ad',6,40,32,3],['#9aa3ad',6,45,26,3],
+  ['#fff',6,56,16,6,'#0A1F44'],['#fff',24,56,16,6,'#0A1F44'],['#0A1F44',96,30,1.6,2],['#0A1F44',96,38,1.6,2],['#0A1F44',96,46,1.6,2],['#0A1F44',96,54,1.6,2]],nav:'#fff',ink:'#0A1F44'},
+ {n:'Trilegal',t:'Hero, news grid, logo carousel',bg:'#0F3050',parts:[
+  ['#24506f',0,9,100,46],['#fff',22,22,56,7],['#fff',22,31,40,7],['transparent',40,42,20,6,'#fff'],
+  ['#F2F4F5',0,55,100,26],['#c8d1d8',5,59,20,18],['#c8d1d8',28,59,20,18],['#c8d1d8',51,59,20,18],['#0F3050',74,59,20,18],
+  ['#fff',0,81,100,8],['#dfe5ea',8,83,10,4],['#dfe5ea',24,83,10,4],['#dfe5ea',40,83,10,4],['#dfe5ea',56,83,10,4],['#dfe5ea',72,83,10,4],
+  ['#FF8C00',0,89,100,11]],nav:'#0F3050',ink:'#fff'},
+ {n:'Sim & San',t:'Banner, cards, carousels',bg:'#2E2E7D',parts:[
+  ['#3b2a20',0,9,100,30],['#fff',15,20,70,5],['#fff',0,39,100,24],['#333',6,43,40,3],['#aaa',6,48,50,2],['#2E2E7D',70,43,24,5],
+  ['#eee',6,53,27,8],['#eee',36,53,27,8],['#eee',66,53,27,8],['#4a3a30',0,63,100,9],['#fff',20,66,60,3],
+  ['#F8F8F8',0,72,100,18],['#fff',6,75,19,12,'#ddd'],['#fff',29,75,19,12,'#ddd'],['#fff',52,75,19,12,'#ddd'],['#fff',75,75,19,12,'#ddd'],
+  ['#2E2E7D',0,90,100,10]],nav:'#fff',ink:'#2E2E7D'}
+];
+document.getElementById('wires').innerHTML=wires.map(w=>`<div class="wire"><div class="cap"><b>${esc(w.n)}</b><span>${esc(w.t)}</span></div>
+<div class="frame" role="img" aria-label="${esc(w.n)} homepage layout sketch"><div class="navbar" style="background:${w.nav};color:${w.ink}"><b>${esc(w.n)}</b><span>&#9776;</span></div>
+${w.parts.map(p=>`<div class="blk" style="background:${p[0]};left:${p[1]}%;top:${p[2]}%;width:${p[3]}%;height:${p[4]}%;${p[5]?'border:1px solid '+p[5]:''}"></div>`).join('')}</div></div>`).join('');
+
+const cmp=[
+ ['Aspect','Khaitan & Co','Trilegal','Sim & San'],
+ ['Overall feel','Editorial and minimal: four full-screen split panels you step through','Corporate and bold: big uppercase headings on photo bands','Classic brochure site built on a Bootstrap template, heavy on text'],
+ ['Navigation','Logo, search icon and hamburger only. The menu opens full-screen on navy','Sticky navy bar with four links, search and a hamburger that opens a right-hand side drawer','Sticky white bar with six links and hover dropdowns (Team, Showcase)'],
+ ['Hero','Static split: headline and two outline buttons on the left, photo on the right','Full-screen office photo under a navy overlay, "Welcome to Trilegal", one outline button, a scroll cue','Static gavel photo with an uppercase tagline and no button'],
+ ['Homepage sections','Expertise, Thought Leadership, People, Legacy','News & Insights (4 cards), awards carousel, Expertise band, People band, Sustainability band','Welcome text, quote banner, 3 partners, practice carousel of 14, accolades slider'],
+ ['People page','Card grid with role tabs, name search and Practice / Desk / City filters','4-column grid, multi-name search, A–Z index, Practice and Location filters, grid/list toggle, pagination','Partners page plus an attorneys page that shows one profile at a time via tabs'],
+ ['Expertise page','Plain 3-column text lists: 26 practice areas and 10 focus sectors','3-column image cards (~29) linking to detail pages, with a separate Industries page','Two levels of tabs: 14 domains, each with its own sub-areas'],
+ ['Disclaimer','Modal with an "I accept" checkbox and a Proceed button, shown on every visit','Modal with bullet points and one "I Agree" button, remembered for the session','Modal with Agree and Enter or Disagree and Leave (which sends you to Google)'],
+ ['Search','Site-wide search overlay','Full-width overlay that can be scoped to People, Knowledge, Practice or News','None'],
+ ['Special extras','Blog and podcast on their own subdomains, an orange fish motif','Interactive DPDPA compliance tool, "Unlocked" playbooks, LinkedIn feed, newsletter','Firm profile as a PDF download, contact form, Google Map'],
+ ['Footer','Barely any: a © line, with legal links in the menu','Navy, 3 columns: quick links, LinkedIn feed, newsletter sign-up','Navy: phone and email row, both offices, newsletter, socials']
+];
+document.getElementById('cmp').innerHTML='<thead><tr>'+cmp[0].map(h=>`<th>${esc(h)}</th>`).join('')+'</tr></thead><tbody>'+cmp.slice(1).map(r=>'<tr>'+r.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>').join('')+'</tbody>';
+
+const firms=[
+ {n:'Khaitan & Co',sw:[['#0A1F44','navy'],['#FFFFFF','white'],['#F2F2F2','grey'],['#1AA5A5','teal'],['#F5A623','amber']],
+  type:'Sans-serif throughout. Headlines are large, bold and in mixed case, with small teal labels above them. Buttons are uppercase and letter-spaced.',
+  order:['Expertise ("Facilitating commercial legal solutions")','Thought Leadership (navy panel)','People (team photo)','Legacy (sepia image of columns)'],
+  ix:'Full-page scroll snap, a dot nav down the right side, text that fades in, a full-screen menu overlay, and a fixed navy side panel on inner pages.'},
+ {n:'Trilegal',sw:[['#0F3050','navy'],['#FFFFFF','white'],['#F2F4F5','grey'],['#FF8C00','orange'],['#FFC000','yellow']],
+  type:'Geometric sans throughout, in the style of Montserrat. Headings are uppercase, heavy and widely spaced, each with a thin rule underneath. Nav links run at about 13px with wide spacing.',
+  order:['Hero with outline button and scroll cue','News & Insights grid of 4','Recognitions logo carousel','Expertise band (Industries / Practices)','People band (orange gradient)','Sustainability band'],
+  ix:'Elements fade up as you scroll (WOW.js), the award logos run in an Owl carousel, the LinkedIn feed in a Splide carousel, plus a sticky header, a back-to-top button and hover inversions.'},
+ {n:'Sim & San',sw:[['#2E2E7D','indigo'],['#FFFFFF','white'],['#F8F8F8','grey'],['#C39F54','gold'],['#17A2B8','teal']],
+  type:'The default Bootstrap sans-serif. Headings and nav are all uppercase, the hero line is thin uppercase, and section titles have small gold dashes beside them.',
+  order:['Hero tagline "Since 1996"','Welcome text, profile PDF, 3 hallmarks','Lincoln quote banner','Meet our attorneys (3 circular photos)','Practice domains carousel','Accolades slider'],
+  ix:'A sticky navbar, hover dropdowns, an Owl carousel with arrows and dots, a Bootstrap carousel, and colour shifts on hover. It has hardly any scroll animation.'}
+];
+document.getElementById('firmcards').innerHTML=firms.map(f=>`<article class="firm"><h3>${esc(f.n)}</h3>
+<div class="sw">${f.sw.map(s=>`<span style="background:${s[0]}" title="${s[0]}"><i>${esc(s[1])}</i></span>`).join('')}</div>
+<dl><dt>Typography</dt><dd>${esc(f.type)}</dd>
+<dt>Homepage order</dt><dd><ol>${f.order.map(o=>`<li>${esc(o)}</li>`).join('')}</ol></dd>
+<dt>Interactions</dt><dd>${esc(f.ix)}</dd></dl></article>`).join('');
+
+const feats=[['Bar Council disclaimer modal',3],['Navy as the brand colour',3],['Sticky / fixed header',3],['Practice area listing',3],['People filters (practice, city)',2],['Site search',2],['Carousel or slider',2],['Newsletter sign-up',2],['Insights / news feed',2],['A–Z people index',1],['Interactive legal tool',1],['Firm profile PDF',1],['Full-page scroll snap',1]];
+document.getElementById('bars').innerHTML=feats.map(f=>`<div class="row"><span>${esc(f[0])}</span><div class="bar"><i style="width:${f[1]/3*100}%"></i></div><b>${f[1]}/3</b></div>`).join('');
+
+const must=[
+ ['Bar Council disclaimer','Required','A modal on first visit with Agree / Leave, remembered after that. All three sites have one.'],
+ ['People directory','Trilegal + Khaitan','Card grid with name search, Practice, City and Role filters, and an A–Z strip. Each card shows photo, name, role, practices and LinkedIn, and opens a full profile page.'],
+ ['Expertise in two parts','Khaitan + Trilegal','Split Practice Areas from Sectors. Cards with short descriptions link to detail pages that list the related lawyers and insights.'],
+ ['Insights hub','Trilegal','Dated articles and updates on the homepage, with filters by practice and type, a newsletter sign-up and a LinkedIn feed.'],
+ ['Scoped site search','Trilegal','A full-width overlay with a dropdown to search everything, or only People, Practice or Insights.'],
+ ['Restrained hero','Khaitan','A single strong headline, at most two outline buttons, a split photo and a scroll cue. No slider.'],
+ ['Clear contact page','Sim & San','Every office with phone, email and an embedded map, plus a short enquiry form and the firm profile as a PDF.'],
+ ['One standout tool','Trilegal','For example a compliance checker or a fee and timeline estimator. It helps people and lifts SEO.'],
+ ['Visual system','All three','Navy base, white space and one warm accent. Uppercase spaced labels on buttons only, subtle fade-ins, sticky header, back-to-top.']
+];
+document.getElementById('must').innerHTML=must.map(m=>`<div><h3>${esc(m[0])}<span class="tag">${esc(m[1])}</span></h3><p>${esc(m[2])}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
