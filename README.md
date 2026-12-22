@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. For production, run `npm run build` and then `npm start`.
+Open http://localhost:5601. For production, run `npm run build` and then `npm start`.
 
 ## Enquiry form
 
