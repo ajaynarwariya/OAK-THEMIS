@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* Colours and type taken from the firm profile */
+@theme {
+  --color-forest-950: #08201c; /* cover ground */
+  --color-forest-900: #0c2a25;
+  --color-panel: #162a24; /* inset panels on the cover */
+  --color-gold: #b8975a; /* emblem, rules, wordmark */
+  --color-gold-light: #d2b67e;
+  --color-teal: #1f7a78; /* section labels, card rules */
+  --color-cream: #efe7da; /* inner page ground */
+  --color-cream-light: #f6f1e8; /* card ground */
+  --color-ink: #16241f;
+  --color-mute: #56635d;
+  --color-line: #d9cbb2;
+  --color-sand: #cfc7b8; /* body text on dark */
+
+  --font-serif: var(--font-eb-garamond), Garamond, "Times New Roman", serif;
+  --font-display: var(--font-cormorant), var(--font-eb-garamond), Garamond, serif;
+
+  --animate-rise: rise 1.2s ease both;
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* Small capitals with wide tracking, as used for labels throughout the profile */
+@utility label-caps {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  body {
+    @apply bg-cream text-ink font-serif antialiased;
+    font-size: 18px;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+  h1, h2, h3 { @apply font-display font-medium; line-height: 1.08; }
+  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+  * { min-width: 0; }
+}
+
+/* Scroll reveal: content is visible by default and only animates once JS has run */
+.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
