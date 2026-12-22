@@ -48,20 +48,20 @@
 
   /* site search */
   const INDEX = [
-    { t: 'Commercial Litigation & Recovery', d: 'Commercial suits, recovery and execution, summary judgment, interim relief', u: 'practice.html#commercial-litigation', k: 'practice' },
-    { t: 'Arbitration & ADR', d: 'Sections 9, 11, 17, 34 and 36 of the A&C Act, award enforcement, mediation', u: 'practice.html#arbitration', k: 'practice' },
-    { t: 'Intellectual Property & Media', d: 'Trade mark, copyright, patent and design suits, oppositions, royalty disputes', u: 'practice.html#intellectual-property', k: 'practice' },
-    { t: 'Labour & Employment', d: 'Labour Codes compliance, Labour Courts, POSH, retrenchment, maternity benefits', u: 'practice.html#labour-employment', k: 'practice' },
-    { t: 'Insolvency & Restructuring', d: 'Sections 7, 8 and 9 IBC, CIRP, NCLT and NCLAT, DRT and DRAT', u: 'practice.html#insolvency', k: 'practice' },
-    { t: 'Consumer Disputes', d: 'State and National Consumer Commissions, for consumers and service providers', u: 'practice.html#consumer', k: 'practice' },
-    { t: 'Supreme Court & Constitutional', d: 'Special leave petitions, interventions, briefs for Senior Advocates', u: 'practice.html#supreme-court', k: 'practice' },
-    { t: 'Corporate Advisory & Compliance', d: 'Due diligence, SEBI and Companies Act compliance, PPAs, licence agreements', u: 'practice.html#corporate-advisory', k: 'practice' },
-    { t: 'Shashank S. Dwivedi', d: 'Partner · arbitration, insolvency, commercial, consumer, labour and employment', u: 'people.html#shashank-dwivedi', k: 'people' },
-    { t: 'Ritvik Jha', d: 'Partner · commercial and intellectual property litigation', u: 'people.html#ritvik-jha', k: 'people' },
-    { t: 'The Firm', d: 'Litigation and advisory counsel across courts and tribunals in India', u: 'firm.html', k: 'page' },
-    { t: 'Forums we appear before', d: 'Supreme Court, High Courts, NCLT, NCLAT, NGT, APTEL, DRT, Labour Courts', u: 'practice.html#forums', k: 'page' },
-    { t: 'Sectors we have advised', d: 'Automobiles, FMCG, insurance, pharmaceuticals, real estate, media, banking', u: 'practice.html#sectors', k: 'page' },
-    { t: 'Contact & offices', d: 'New Delhi, Noida, Lucknow · info@oakandthemis.com', u: 'contact.html', k: 'page' }
+    { t: 'Commercial Litigation & Recovery', d: 'Commercial suits, recovery and execution proceedings, summary judgment and interim relief before High Courts and commercial courts.', u: 'practice.html#commercial-litigation', k: 'practice' },
+    { t: 'Arbitration & ADR', d: 'Proceedings under Sections 9, 11, 17, 34 and 36 of the A&C Act, enforcement and challenge of domestic and foreign awards, and mediation.', u: 'practice.html#arbitration', k: 'practice' },
+    { t: 'Intellectual Property & Media', d: 'Trade mark, copyright, patent and design suits, rectification, oppositions, copyright licensing and royalty disputes.', u: 'practice.html#intellectual-property', k: 'practice' },
+    { t: 'Labour & Employment', d: 'External counsel on labour compliances, proceedings before Labour Courts, and claims concerning terminated employees and unpaid dues. Advisory on retrenchment, POSH policies, maternity benefits, among others.', u: 'practice.html#labour-employment', k: 'practice' },
+    { t: 'Insolvency & Restructuring', d: 'Sections 7, 8 and 9 IBC petitions, CIRP and personal-guarantor proceedings before the NCLT and NCLAT, and matters before DRT and DRAT representing banks and financial institutions.', u: 'practice.html#insolvency', k: 'practice' },
+    { t: 'Consumer Disputes', d: 'Complaints, replies and appeals before State and National Consumer Commissions, for consumers and service providers.', u: 'practice.html#consumer', k: 'practice' },
+    { t: 'Supreme Court & Constitutional', d: 'Special leave petitions, interim applications, interventions and constitutional and other briefs prepared for Senior Advocates.', u: 'practice.html#supreme-court', k: 'practice' },
+    { t: 'Corporate Advisory & Compliance', d: 'Due diligence, SEBI and Companies Act compliance, power purchase or supply agreements, licence and assignment agreements, among various others.', u: 'practice.html#corporate-advisory', k: 'practice' },
+    { t: 'Shashank S. Dwivedi', d: 'Partner · A disputes and advisory lawyer whose practice spans arbitration, insolvency, commercial and consumer litigation, and labour and employment law.', u: 'people.html#shashank-dwivedi', k: 'people' },
+    { t: 'Ritvik Jha', d: 'Partner · A commercial and intellectual property litigator whose practice covers trade mark, copyright, patent, design and commercial disputes, along with consumer and labour matters.', u: 'people.html#ritvik-jha', k: 'people' },
+    { t: 'The Firm', d: 'Litigation and advisory counsels across courts and tribunals in India', u: 'firm.html', k: 'page' },
+    { t: 'Forums we appear before', d: 'Supreme Court of India · Delhi High Court · Allahabad High Court · Madras High Court · Gujarat High Court · NCLT · NCLAT · NGT · APTEL · Appellate Tribunal (PMLA / FEMA) · DRT · Arbitral Tribunals · Labour Courts · Commercial Courts · District Courts · Consumer Commissions', u: 'practice.html#forums', k: 'page' },
+    { t: 'Sectors we have advised', d: 'Automobiles · FMCG · General insurance · Pharmaceuticals · Hospitality & real estate · Music, media & events · Fashion & design · Industrial development authorities · Banking & financial services', u: 'practice.html#sectors', k: 'page' },
+    { t: 'Enquiries', d: 'New Delhi · Noida · Lucknow · info@oakandthemis.com', u: 'contact.html', k: 'page' }
   ];
   const search = $('#search');
   const sInput = $('#search-q');
