@@ -139,7 +139,7 @@ export default function Header() {
             </div>
             <ul className="mt-6">
               {hits.length ? hits.map((i) => (
-                <li key={i.t + i.u}>
+                <li key={i.t + i.u} data-k={i.k}>
                   <Link href={i.u} onClick={() => setSearchOpen(false)} className="group block border-b border-gold/20 py-4 text-cream">
                     <b className="block font-display text-2xl font-medium leading-tight group-hover:text-gold">{i.t}</b>
                     <span className="line-clamp-2 text-[15px] text-[#a9b2ac]">{i.d}</span>
